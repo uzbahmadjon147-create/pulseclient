@@ -53,7 +53,7 @@ public final class PulseHud {
             int ax = mc.getWindow().getGuiScaledWidth() / 2 - 45;
             int ay = mc.getWindow().getGuiScaledHeight() - 72;
             int index = 0;
-            for (ItemStack stack : mc.player.getArmorSlots()) {
+            for (ItemStack stack : new ItemStack[]{mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD), mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST), mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.LEGS), mc.player.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.FEET)}) {
                 int ix = ax + index * 20;
                 g.renderItem(stack, ix, ay);
                 g.renderItemDecorations(mc.font, stack, ix, ay);
@@ -103,7 +103,7 @@ public final class PulseHud {
 
     private static void updateClicks(Minecraft mc) {
         long now = System.currentTimeMillis();
-        long window = mc.getWindow().getWindow();
+        long window = mc.getWindow().handle();
         boolean left = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_1) == GLFW.GLFW_PRESS;
         boolean right = GLFW.glfwGetMouseButton(window, GLFW.GLFW_MOUSE_BUTTON_2) == GLFW.GLFW_PRESS;
         if (left && !lastLeft) leftClicks.addLast(now);

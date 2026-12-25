@@ -47,7 +47,6 @@ public final class PulseConfigScreen extends Screen {
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        renderBackground(graphics, mouseX, mouseY, delta);
         graphics.drawCenteredString(this.font, "P U L S E   C L I E N T", this.width / 2, this.height / 2 - 112, PulseConfig.accent);
         super.render(graphics, mouseX, mouseY, delta);
     }
