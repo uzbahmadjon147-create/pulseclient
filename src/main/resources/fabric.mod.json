@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "pulseclient",
+  "version": "${version}",
+  "name": "Pulse Client",
+  "description": "A customizable client-side HUD inspired by modern PvP visual clients.",
+  "authors": ["PulseClient"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.pulseclient.PulseClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
